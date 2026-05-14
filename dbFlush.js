@@ -16,17 +16,17 @@ function formatTime(timeObj) {
 async function flushToDb() {
     try {
         // 1. Identify records that have changed[cite: 1]
-        console.log(`Initiating flush to DB...with buffer size: ${Object.keys(_buffer).length}`);
-        console.log(`${_buffer}`);
+        
+        // logger.info(`${JSON.stringify(_buffer)}`);
         const itemsToSave = Object.entries(_buffer)
             .filter(([key, value]) => value.isDirty)
             .map(([key, value]) => ({ key, value })); // Reformat for PHP[cite: 1]
-
+        logger.info(`Initiating flush to DB...with buffer size: ${Object.keys(_buffer).length} itemsToSave.length ${itemsToSave.length}`);
         if (itemsToSave.length === 0) return;
 
         // 2. Mark as not dirty immediately[cite: 1]
         itemsToSave.forEach(item => { _buffer[item.key].isDirty = false; });
-        console.log(`Flushing ${itemsToSave.length} items to DB...`, itemsToSave);
+        // logger.info(`Flushing ${itemsToSave.length} items to DB...`, itemsToSave);
         // 3. Send bulk data to PHP API[cite: 1]
         const response = await fetch('https://api2.nextorbitals.in/api/tradingAPI/flush_buffer.php', {
             method: 'POST',
