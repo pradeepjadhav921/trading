@@ -3,9 +3,6 @@ const logger = require('./logger');
 // Configuration and Buffer
 const IST_OFFSET = 5.5 * 60 * 60 * 1000;
 let _buffer = {};
-// const market_start = "09:15:00";
-// const intraday_end = "15:30:00";
-// const mySet = new Set();
 
 /**
  * Formats time object to readable string
@@ -53,41 +50,6 @@ function getISTDetails(exchangeTimestamp) {
     return { exchangeTime, timeStr, dateStr };
 }
 
-/**
- * Logic to categorize ticks into time buckets (e.g., 5m, 15m)
- */
-// function getMarketBucket(date, minutes) {
-//     const totalMinutes = date.getHours() * 60 + date.getMinutes();
-//     const bucketIndex = Math.floor(totalMinutes / minutes);
-//     return bucketIndex;
-// }
-/**
- * Calculates buckets relative to the day's first recorded tick.
- * If first tick is 14:47, 5m snap is 14:45.
- * 60m intervals will then be 14:45, 15:45, 16:45.
- */
-// function getMarketBucket(date, minutes, referenceStartTime = null) {
-//     const currentTotalMinutes = date.getHours() * 60 + date.getMinutes();
-    
-//     if (!referenceStartTime) {
-//         // Default: Round to the nearest 5-minute floor as the "Start of Day"
-//         return Math.floor(currentTotalMinutes / 5) * 5;
-//     }
-
-//     // Calculate how many minutes have passed since the first tick
-//     const minutesSinceStart = currentTotalMinutes - referenceStartTime;
-    
-//     // Find how many full 'intervals' have passed
-//     const intervalsPassed = Math.floor(minutesSinceStart / minutes);
-    
-//     // The bucket time is: Reference Start + (Intervals * Interval Length)
-//     const bucketTotalMinutes = referenceStartTime + (intervalsPassed * minutes);
-    
-//     const hours = Math.floor(bucketTotalMinutes / 60);
-//     const mins = bucketTotalMinutes % 60;
-    
-//     return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
-// }
 
 /**
  * Gets market bucket aligned to a common reference start time
@@ -149,17 +111,17 @@ function processWebsocketTick(tickData,marketStart,marketEnd,stringTokens) {
     const cleanToken = JSON.parse(tickData.token);
     // Define Post-Market Buffer (30 mins after intraday_end)
     // Ensure hours and minutes always have two digits
-    // const market_Start = `${String(marketStart.hour).padStart(2, '0')}:${String(marketStart.minute).padStart(2, '0')}:00`;
-    // const postMarketEnd = `${String(marketEnd.hour).padStart(2, '0')}:${String(marketEnd.minute +3).padStart(2, '0')}:00`;
-
-    // // 🛑 GUARDRAIL: Now string comparison will work correctly
-    // if (timeStr < market_Start || timeStr > postMarketEnd) {
-    //     logger.info(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...${tickData}`);
-    //     console.log(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...`,tickData);
-    //     return;
-    // }
-
-    const isPostMarket = timeStr > formatTime(marketEnd);
+    const market_Start = `${String(marketStart.hour).padStart(2, '0')}:${String(marketStart.minute).padStart(2, '0')}:00`;
+    const postMarketEnd = `${String(marketEnd.hour).padStart(2, '0')}:${String(marketEnd.minute + 10).padStart(2, '0')}:00`;
+    // 🛑 GUARDRAIL: Now string comparison will work correctly
+    if (timeStr < market_Start || timeStr > postMarketEnd) {
+        // logger.info(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...${tickData}`);
+        // console.log(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...`,tickData);
+        return;
+    }
+    const intradayEndStr = `${String(marketEnd.hour).padStart(2, '0')}:${String(marketEnd.minute - 1).padStart(2, '0')}:59`;
+    const isIntraday = timeStr < intradayEndStr;
+    // console.log(`timeStr ${timeStr} and intradayEndStr ${intradayEndStr} isIntraday ${isIntraday}`);
 
     // Logging specific token for debugging
     // console.log("TYPE:", typeof tickData, "VALUE:", tickData);
@@ -204,7 +166,7 @@ function processWebsocketTick(tickData,marketStart,marketEnd,stringTokens) {
     const b60m = getMarketBucket(exchangeTime, 60, refStart);
 
     // 4. Update the buffer
-    if (!isPostMarket) {
+    if (isIntraday) {
         _buffer[bufferKey]['5m'][b5m] = ltp;
         _buffer[bufferKey]['15m'][b15m] = ltp;
         _buffer[bufferKey]['60m'][b60m] = ltp;

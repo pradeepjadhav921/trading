@@ -17,7 +17,8 @@ async function flushToDb() {
     try {
         // 1. Identify records that have changed[cite: 1]
         
-        // logger.info(`${JSON.stringify(_buffer)}`);
+        logger.info(`_buffer length is ${Object.keys(_buffer).length}`);
+        if (Object.keys(_buffer).length === 0) return;
         const itemsToSave = Object.entries(_buffer)
             .filter(([key, value]) => value.isDirty)
             .map(([key, value]) => ({ key, value })); // Reformat for PHP[cite: 1]
