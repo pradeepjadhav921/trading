@@ -1,87 +1,27 @@
-[17/5/2026, 3:43:39 pm] [INFO] Smart Live Update Daemon Started...
-[17/5/2026, 3:43:39 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[17/5/2026, 3:43:40 pm] [INFO] Current Time: 943 15:43, Market Hours: 555 09:15  - 930 15:30
-[17/5/2026, 3:43:40 pm] [INFO] Current Time: 943 15:43, Market Hours: 555 09:15  - 930 15:30 false
-[17/5/2026, 3:43:40 pm] [INFO] TOTP generated:
-[17/5/2026, 3:43:40 pm] [INFO] Session data received:
-[17/5/2026, 3:43:40 pm] [INFO] Authentication successful, fetching tokens...
-[17/5/2026, 3:43:41 pm] [INFO] Fetched 515 tokens
-[17/5/2026, 3:43:41 pm] [INFO] ✔ Connected to AngelOne WebSocket
-[17/5/2026, 3:43:41 pm] [INFO] Starting DB flush interval (every 5 minutes)
-[17/5/2026, 3:43:41 pm] [INFO] Started flush interval
-[17/5/2026, 3:44:34 pm] [INFO] Smart Live Update Daemon Started...
-[17/5/2026, 3:44:34 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[17/5/2026, 3:44:35 pm] [INFO] Current Time: 944 15:44, Market Hours: 555 09:15  - 930 15:30
-[17/5/2026, 3:44:35 pm] [INFO] Current time: 17/5/2026, 3:44:35 pm, Sleep Till time: 18/5/2026, 6:00:00 am
-[17/5/2026, 3:44:35 pm] [INFO] Market closed. Sleeping for 14.3 hours until 6:00 AM tomorrow.
-[19/5/2026, 6:36:26 pm] [INFO] Smart Live Update Daemon Started...
-[19/5/2026, 6:36:26 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[19/5/2026, 6:43:30 pm] [INFO] Smart Live Update Daemon Started...
-[19/5/2026, 6:43:30 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[19/5/2026, 6:43:31 pm] [INFO] Current Time: 1123 18:43, Market Hours: 555 09:15  - 930 15:30
-[19/5/2026, 6:43:31 pm] [INFO] Current time: 19/5/2026, 6:43:31 pm, Sleep Till time: 20/5/2026, 6:00:00 am
-[19/5/2026, 6:43:31 pm] [INFO] Market closed. Sleeping for 11.3 hours until 6:00 AM tomorrow.
-[19/5/2026, 6:43:31 pm] [INFO] going to stop null
-[22/5/2026, 1:14:51 pm] [INFO] Smart Live Update Daemon Started...
-[22/5/2026, 1:14:51 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[22/5/2026, 1:14:52 pm] [INFO] Current Time: 794 13:14, Market Hours: 555 09:15  - 930 15:30
-[22/5/2026, 1:14:52 pm] [INFO] Current Time: 794 13:14, Market Hours: 555 09:15  - 930 15:30 false
-[22/5/2026, 1:14:52 pm] [INFO] TOTP generated:
-[22/5/2026, 1:14:53 pm] [INFO] Session data received:
-[22/5/2026, 1:14:53 pm] [INFO] Authentication successful, fetching tokens...
-[22/5/2026, 1:14:54 pm] [INFO] Fetched 515 tokens
-[22/5/2026, 1:14:55 pm] [INFO] ✔ Connected to AngelOne WebSocket isWebSocketConnected true
-[22/5/2026, 1:14:55 pm] [INFO] Starting DB flush interval (every 5 minutes) isFlushActive true flushInterval 172
-[22/5/2026, 1:14:55 pm] [INFO] Started flush interval
-[22/5/2026, 1:19:55 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:19:55 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:19:55 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:19:57 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:19:57 pm] [INFO] DB flush completed successfully
-[22/5/2026, 1:21:36 pm] [INFO] Smart Live Update Daemon Started...
-[22/5/2026, 1:21:36 pm] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[22/5/2026, 1:21:37 pm] [INFO] Current Time: 801 13:21, Market Hours: 555 09:15  - 930 15:30
-[22/5/2026, 1:21:37 pm] [INFO] Current Time: 801 13:21, Market Hours: 555 09:15  - 930 15:30 false
-[22/5/2026, 1:21:37 pm] [INFO] TOTP generated:
-[22/5/2026, 1:21:37 pm] [INFO] Session data received:
-[22/5/2026, 1:21:37 pm] [INFO] Authentication successful, fetching tokens...
-[22/5/2026, 1:21:38 pm] [INFO] Fetched 515 tokens
-[22/5/2026, 1:21:39 pm] [INFO] ✔ Connected to AngelOne WebSocket isWebSocketConnected true
-[22/5/2026, 1:21:39 pm] [INFO] Starting DB flush interval (every 5 minutes) isFlushActive true flushInterval 169
-[22/5/2026, 1:21:39 pm] [INFO] Started flush interval
-[22/5/2026, 1:26:39 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:26:39 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:26:39 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:26:40 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:26:40 pm] [INFO] DB flush completed successfully
-[22/5/2026, 1:31:39 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:31:39 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:31:39 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:31:40 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:31:40 pm] [INFO] DB flush completed successfully
-[22/5/2026, 1:36:39 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:36:39 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:36:39 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:36:40 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:36:40 pm] [INFO] DB flush completed successfully
-[22/5/2026, 1:41:39 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:41:39 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:41:39 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:41:40 pm] [INFO] DB flush completed successfully
-[22/5/2026, 1:41:40 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:46:39 pm] [INFO] Flushing data to DB...
-[22/5/2026, 1:46:39 pm] [INFO] _buffer length is 512
-[22/5/2026, 1:46:39 pm] [INFO] Initiating flush to DB...with buffer size: 512 itemsToSave.length 512
-[22/5/2026, 1:46:40 pm] [INFO] SUCCESS: Flushed 512 tokens via PHP API
-[22/5/2026, 1:46:40 pm] [INFO] DB flush completed successfully
-[22/5/2026, 3:56:35 pm] [ERROR] Error flushing to DB:
-[22/5/2026, 4:01:35 pm] [ERROR] Error flushing to DB:
-[24/5/2026, 11:30:05 am] [INFO] Smart Live Update Daemon Started...
-[24/5/2026, 11:30:05 am] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[24/5/2026, 11:31:12 am] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[24/5/2026, 11:31:12 am] [INFO] Smart Live Update Daemon Started...
-[24/5/2026, 11:32:42 am] [INFO] Smart Live Update Daemon Started...
-[24/5/2026, 11:32:42 am] [INFO] Fetching NSE holiday calendar for 2026 from https://www.nseindia.com/api/holiday-master?year=2026&type=trading...
-[24/5/2026, 11:32:43 am] [INFO] Today's Date: Sun May 24 2026, Is Holiday/Weekend: true,
-[24/5/2026, 11:32:43 am] [INFO] Current time: 24/5/2026, 11:32:43 am, Sleep Till time: 25/5/2026, 6:00:00 am
-[24/5/2026, 11:32:43 am] [INFO] Today (Sun May 24 2026) is a Holiday/Weekend! Sleeping until 6:00 AM tomorrow.
+[18/7/2026, 7:44:01 pm 18/7/2026, 7:44:01 pm] [INFO] Checking session status...
+[18/7/2026, 7:44:01 pm 18/7/2026, 7:44:01 pm] [INFO] Another instance is currently active (session = 1). Exiting this process.
+[18/7/2026, 7:44:56 pm 1784384096908] [INFO] Checking session status...
+[18/7/2026, 7:44:56 pm 1784384096909] [INFO] Another instance is currently active (session = 1). Exiting this process.
+[18/7/2026, 7:48:48 pm 1784384328809] [INFO] Checking session status...
+[18/7/2026, 7:48:48 pm 1784384328811] [INFO] Another instance is currently active. Exiting this process. change in session_login.txt
+[21/7/2026, 10:02:46 am 1784608366781] [INFO] Smart Live Update Daemon Started...
+[21/7/2026, 10:02:46 am 1784608366782] [INFO] Current Time: 602 10:02, Market Hours: 555 09:15  - 930 15:30
+[21/7/2026, 10:02:46 am 1784608366786] [INFO] Session acquired successfully. Session file set to 1.
+[21/7/2026, 10:02:46 am 1784608366784] [INFO] Checking session status...
+[21/7/2026, 10:02:46 am 1784608366783] [INFO] Current Time: 602 10:02, Market Hours: 555 09:15  - 930 15:30 false
+[21/7/2026, 10:02:46 am 1784608366854] [INFO] TOTP generated: 865983
+[21/7/2026, 10:02:47 am 1784608367401] [INFO] Session data received: {"status":true,"message":"SUCCESS","errorcode":"","data":{"jwtToken":"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VybmFtZSI6Ikc0NDMxMyIsInJvbGVzIjowLCJ1c2VydHlwZSI6IlVTRVIiLCJ0b2tlbiI6ImV5SmhiR2NpT2lKU1V6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUoxYzJWeVgzUjVjR1VpT2lKamJHbGxiblFpTENKMGIydGxibDkwZVhCbElqb2lkSEpoWkdWZllXTmpaWE56WDNSdmEyVnVJaXdpWjIxZmFXUWlPallzSW5OdmRYSmpaU0k2SWpNaUxDSmtaWFpwWTJWZmFXUWlPaUkxWW1SbE4ySXpOQzAyWVRGbUxUTTNNVGd0WW1Ka015MHhaVE14TXpObU1UZzNNemtpTENKcmFXUWlPaUowY21Ga1pWOXJaWGxmZGpJaUxDSnZiVzVsYldGdVlXZGxjbWxrSWpvMkxDSndjbTlrZFdOMGN5STZleUprWlcxaGRDSTZleUp6ZEdGMGRYTWlPaUpoWTNScGRtVWlmU3dpYldZaU9uc2ljM1JoZEhWeklqb2lZV04wYVhabEluMHNJbTVpZFV4bGJtUnBibWNpT25zaWMzUmhkSFZ6SWpvaVlXTjBhWFpsSW4xOUxDSnBjM01pT2lKMGNtRmtaVjlzYjJkcGJsOXpaWEoyYVdObElpd2ljM1ZpSWpvaVJ6UTBNekV6SWl3aVpYaHdJam94TnpnME5qazBOelkzTENKdVltWWlPakUzT0RRMk1EZ3hPRGNzSW1saGRDSTZNVGM0TkRZd09ERTROeXdpYW5ScElqb2lPRGxrTWpGa09XRXRZek0wT1MwMFlXVTBMVGt4TkdJdE1Ea3hNVEZpT1RneFl6aGxJaXdpVkc5clpXNGlPaUlpZlEuYVJnTkRKSm10elR6QlhRaGNxUHIzZ2xZbmpjVXFZeFRqUGo3QVZnbV83Qkx3UFlPZHpjclVCYXEtM0NscGRSbUtxZlhHSFFPV2N0VTdTbkREcjBKb0NKVjVWQldubVFta0g3WE53d0tYak50QVdncDRDcHZWcDhyV2pVMHJGcVZvMFpONzNIUXlTbmNpaHVrTnFEOC11Q0t2dDlJOUdCSm1Kb29LQmhvZHVnIiwiQVBJLUtFWSI6IkZTbEJJS1ZBIiwiaWF0IjoxNzg0NjA4MzY3LCJleHAiOjE3ODQ2NTg2MDB9.4JT3jsRe0k-qcH3AkCxU2jOprEoVmv0vo7VWpsP2g3ybSk3lNQ5idnkNZuHIMEG_ZY7qYiPNq-cKjklnHjekww","refreshToken":"eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbiI6IlJFRlJFU0gtVE9LRU4iLCJSRUZSRVNILVRPS0VOIjoiZXlKaGJHY2lPaUpTVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SjFjMlZ5WDNSNWNHVWlPaUpqYkdsbGJuUWlMQ0owYjJ0bGJsOTBlWEJsSWpvaWRISmhaR1ZmY21WbWNtVnphRjkwYjJ0bGJpSXNJbWR0WDJsa0lqb3dMQ0p6YjNWeVkyVWlPaUl6SWl3aVpHVjJhV05sWDJsa0lqb2lOV0prWlRkaU16UXRObUV4Wmkwek56RTRMV0ppWkRNdE1XVXpNVE16WmpFNE56TTVJaXdpYTJsa0lqb2lkSEpoWkdWZmEyVjVYM1l5SWl3aWIyMXVaVzFoYm1GblpYSnBaQ0k2TUN3aWFYTnpJam9pYkc5bmFXNWZjMlZ5ZG1salpTSXNJbk4xWWlJNklrYzBORE14TXlJc0ltVjRjQ0k2TVRjNE5EWTVORGMyTnl3aWJtSm1Jam94TnpnME5qQTRNVGczTENKcFlYUWlPakUzT0RRMk1EZ3hPRGNzSW1wMGFTSTZJbVE0WmpZME56azJMVFUxTURJdE5ETTJNUzFpTURWbUxUbGxPV1F4Wm1NM01XWmlPU0lzSWxSdmEyVnVJam9pSW4wLlFuNlNsRzVhbnZPd19oMVlYdHFaeFNiNFlZTmdaTkhaSGppVWxibDRFWVdQU2Y5QlEtMGJUWFNZaENNMjRFTWVjbjZNaGZTTUx0SzRqeDJoWmJfU1R2NnhfSV9BZU5VOWVlYkhGRW9LdFA2UjNpYmtZRGNSdkcwSW5UWW8weFNNa2dGWkpHTlNsUy1JR2pZRGRMWGtUWWtXWGVxVmktUFMwOTFHUGFUaUhVUSIsImlhdCI6MTc4NDYwODM2N30.AM_76tBNnRyC6wX_q82_e2nuv-YjCzS3_H6CLOTW1pDll2dNmNMOTUEkGgjiziWxHoWIyAch5v7xapP-H3riLg","feedToken":"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VybmFtZSI6Ikc0NDMxMyIsImlhdCI6MTc4NDYwODM2NywiZXhwIjoxNzg0Njk0NzY3fQ.JE75xQH-IgFXv3sDK5FiwTiakvIanJ82LJ8Obd-07sbyYOv6GC1cE4rnrOq3RNX3BaXJnNGA888CDlDjHX4Ijg","state":null}}
+[21/7/2026, 10:02:47 am 1784608367402] [INFO] Authentication successful, fetching tokens...
+[21/7/2026, 10:02:48 am 1784608368164] [INFO] Fetched 515 tokens
+[21/7/2026, 10:02:48 am 1784608368166] [INFO] ✔ Connecting to AngelOne WebSocket web_socket [object Object]
+[21/7/2026, 10:02:50 am 1784608370331] [INFO] ✔ Connected to AngelOne WebSocket isWebSocketConnected true
+[21/7/2026, 10:02:50 am 1784608370332] [INFO] [Sync Interval] Current: 10:02:50 am -> Resuming at target: 10:05:00 am (Sleeping for 130s)
+[21/7/2026, 10:02:50 am 1784608370333] [INFO] DB flush supervisor started. isFlushActive: true
+[21/7/2026, 10:02:50 am 1784608370332] [INFO] Aligning timer... Sleeping for 130 seconds until the next 5-minute block.
+[21/7/2026, 10:02:50 am 1784608370333] [INFO] Started flush interval false
+[21/7/2026, 10:05:00 am 1784608500340] [INFO] Aligned! Executing initial flush and starting steady 5-minute interval.
+[21/7/2026, 10:05:00 am 1784608500341] [INFO] DB flush Started ------------------------------------
+[21/7/2026, 10:05:00 am 1784608500841] [INFO] _buffer length is 511
+[21/7/2026, 10:05:00 am 1784608500842] [INFO] Initiating flush to DB...with buffer size: 511 itemsToSave.length 511
+[21/7/2026, 10:05:02 am 1784608502466] [INFO] SUCCESS: Flushed 511 tokens via PHP API
+[21/7/2026, 10:05:02 am 1784608502466] [INFO] DB flush completed ----------------------------------
