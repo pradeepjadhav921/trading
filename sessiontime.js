@@ -1,4 +1,5 @@
 const logger = require('./logger');
+const { getAllIndices , getTradingHolidays, getNseAdvance, getNseAdvanceWithRetry } = require('./nsewebmethods');
 
 /**
  * Fetch NSE holidays + generate weekends + merge + return final JSON.
@@ -9,25 +10,12 @@ const logger = require('./logger');
  * @returns {Promise<Array>} Sorted array of holiday/weekend objects
  */
 async function getHolidayCalendar(year) {
-    const HEADERS = {
-        "User-Agent": "Mozilla/5.0",
-        "Accept": "application/json"
-    };
 
     // -----------------------------
     // 1. Fetch NSE official holidays
     // -----------------------------
-    const url = `https://www.nseindia.com/api/holiday-master?year=${year}&type=trading`;
-    logger.info(`Fetching NSE holiday calendar for ${year} from ${url}...`);
 
-    const response = await fetch(url, { headers: HEADERS });
-    
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    
-    const rawJson = await response.json();
-    const cmList = rawJson.CM || [];
+    const cmList = await getTradingHolidays(year);
 
     const nseHolidays = {};
 
@@ -42,6 +30,59 @@ async function getHolidayCalendar(year) {
         };
     }
 
+    // const url = `https://api2.nextorbitals.in/api/tradingAPI/nseholidays.php?year=${year}`;
+    // logger.info(`Fetching NSE holiday calendar for ${year} from ${url}...`);
+
+    // const response = await fetch(url, { headers: HEADERS });
+
+    // if (!response.ok) {
+    //     throw new Error(`HTTP error! status: ${response.status}`);
+    // }
+
+    // const payload = await response.json();
+    // const rows = Array.isArray(payload) ? payload : (payload.data ?? []);
+
+    // const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    // function formatTradingDate(rawDate) {
+    //     // Handles YYYY-MM-DD (or ISO string) cleanly without local timezone shifting
+    //     const match = String(rawDate).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    //     if (match) {
+    //         const day = match[3];
+    //         const month = months[Number(match[2]) - 1];
+    //         const yearPart = match[1];
+    //         if (month) {
+    //             return `${day}-${month}-${yearPart}`;
+    //         }
+    //     }
+
+    //     const parsed = new Date(rawDate);
+    //     if (!Number.isNaN(parsed.getTime())) {
+    //         const day = String(parsed.getUTCDate()).padStart(2, "0");
+    //         const month = months[parsed.getUTCMonth()];
+    //         const yearPart = parsed.getUTCFullYear();
+    //         return `${day}-${month}-${yearPart}`;
+    //     }
+
+    //     return String(rawDate);
+    // }
+
+    // for (const item of rows) {
+    //     if (!item || !item.date) continue;
+
+    //     const dateStr = formatTradingDate(item.date);
+    //     const description = item.description ?? "";
+
+    //     nseHolidays[dateStr] = {
+    //         tradingDate: dateStr,
+    //         weekDay: "Holiday",
+    //         description: description
+    //     };
+    // }
+
+
+    
+
     // -------------------------
     // 2. Generate all weekends
     // -------------------------
@@ -53,8 +94,7 @@ async function getHolidayCalendar(year) {
 
     // Format date as DD-MMM-YYYY
     const formatDate = (date) => {
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
-                       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const day = String(date.getDate()).padStart(2, '0');
         const month = months[date.getMonth()];
         const year = date.getFullYear();
@@ -131,6 +171,46 @@ function getSecondsUntil(targetHour, targetMinute = 0) {
     return (targetTime - now) / 1000; // Convert milliseconds to seconds
 }
 
+
+/**
+ * Calculates the exact number of seconds to wait until the next 5-minute interval mark,
+ * specifically targeting the 1st second (:01) of that interval.
+ * @returns {number} Seconds to wait
+ */
+function getSecondsUntilNext5MinBlock() {
+    const now = new Date();
+    
+    // 1. Calculate how many minutes past the current 5-minute block we are
+    const minutesPastBlock = now.getMinutes() % 5;
+    
+    // 2. Create the target time based on the current time
+    const targetTime = new Date(now);
+    
+    // 3. Roll forward to the NEXT 5-minute mark
+    targetTime.setMinutes(now.getMinutes() + (5 - minutesPastBlock));
+    
+    // 4. Force the target to exactly 01 seconds (and 0 milliseconds)
+    targetTime.setSeconds(0);
+    targetTime.setMilliseconds(0);
+
+    // 5. Safety Net: If we just missed it (e.g., it's 14:15:00 right now and we calculated 14:15:01), 
+    // but due to micro-delays we are already ahead, roll it to the *next* 5 minutes.
+    if (now >= targetTime) {
+        targetTime.setMinutes(targetTime.getMinutes() + 5);
+    }
+
+    // 6. Calculate total seconds to sleep
+    const msDifference = targetTime.getTime() - now.getTime();
+    const secondsToWait = Math.ceil(msDifference / 1000);
+
+    logger.info(`[Sync Interval] Current: ${now.toLocaleTimeString()} -> Resuming at target: ${targetTime.toLocaleTimeString()} (Sleeping for ${secondsToWait}s)`);
+    
+    return secondsToWait;
+}
+
+
+
+
 // Alternative version using async/await with error handling
 async function getHolidayCalendarWithRetry(year, maxRetries = 3) {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
@@ -152,6 +232,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         getHolidayCalendar,
         getSecondsUntil,
-        getHolidayCalendarWithRetry
+        getHolidayCalendarWithRetry,
+        getSecondsUntilNext5MinBlock,
     };
 }

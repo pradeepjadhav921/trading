@@ -116,12 +116,15 @@ function processWebsocketTick(tickData,marketStart,marketEnd,stringTokens) {
     // 🛑 GUARDRAIL: Now string comparison will work correctly
     if (timeStr < market_Start || timeStr > postMarketEnd) {
         // logger.info(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...${tickData}`);
-        // console.log(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...`,tickData);
+        // console.log(`Tick at ${timeStr} is outside active window [${market_Start} - ${postMarketEnd}], ignoring...${tickData}`);
         return;
     }
+    
+    // To avoid the creating candal after 3.25
     const intradayEndStr = `${String(marketEnd.hour).padStart(2, '0')}:${String(marketEnd.minute - 1).padStart(2, '0')}:59`;
     const isIntraday = timeStr < intradayEndStr;
     // console.log(`timeStr ${timeStr} and intradayEndStr ${intradayEndStr} isIntraday ${isIntraday}`);
+
 
     // Logging specific token for debugging
     // console.log("TYPE:", typeof tickData, "VALUE:", tickData);
@@ -141,20 +144,33 @@ function processWebsocketTick(tickData,marketStart,marketEnd,stringTokens) {
 
     const bufferKey = `${cleanToken}_${dateStr}`;
 
+    // // 1. Initialize buffer on fresh start
+    // if (!_buffer[bufferKey]) {
+    //     const now = exchangeTime;
+    //     // Snap to nearest 5-minute boundary as the common reference point
+    //     const firstTickTotalMinutes = now.getHours() * 60 + now.getMinutes();
+    //     const commonReferenceStart = Math.floor(firstTickTotalMinutes / 5) * 5;
+        
+    //     _buffer[bufferKey] = { 
+    //         '5m': {}, '15m': {}, '60m': {}, 
+    //         'day': ltp, 
+    //         'isDirty': true,
+    //         'referenceStart': commonReferenceStart  // SINGLE reference for ALL buckets
+    //     };
+    //     // console.log(`Common reference start for ${cleanToken}: ${formatMinutes(commonReferenceStart)}`);
+    // }
     // 1. Initialize buffer on fresh start
     if (!_buffer[bufferKey]) {
-        const now = exchangeTime;
-        // Snap to nearest 5-minute boundary as the common reference point
-        const firstTickTotalMinutes = now.getHours() * 60 + now.getMinutes();
-        const commonReferenceStart = Math.floor(firstTickTotalMinutes / 5) * 5;
+        // 🔥 FIX: Lock the reference start rigidly to market open (09:15 AM)
+        // 9 * 60 + 15 = 555 minutes
+        const marketOpenReferenceMinutes = (marketStart.hour * 60) + marketStart.minute; 
         
         _buffer[bufferKey] = { 
             '5m': {}, '15m': {}, '60m': {}, 
             'day': ltp, 
             'isDirty': true,
-            'referenceStart': commonReferenceStart  // SINGLE reference for ALL buckets
+            'referenceStart': marketOpenReferenceMinutes // Rigid reference point for ALL buckets
         };
-        // console.log(`Common reference start for ${cleanToken}: ${formatMinutes(commonReferenceStart)}`);
     }
 
     // 2. Get the common reference start

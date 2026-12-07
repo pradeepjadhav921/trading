@@ -15,8 +15,9 @@ class Logger {
     }
 
     _write(level, message) {
-        const timestamp = new Date().toLocaleString();
-        const formattedMessage = `[${timestamp}] [${level}] ${message}\n`;
+        const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        const epochMs = Date.now();
+        const formattedMessage = `[${timestamp} ${epochMs}] [${level}] ${message}\n`;
         
         // Print to terminal
         // console.log(formattedMessage.trim());

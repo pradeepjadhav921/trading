@@ -1,7 +1,11 @@
 {
   "dependencies": {
-    "mysql2": "^3.22.3",
+    "axios": "^1.22.0",
+    "axios-cookiejar-support": "^7.0.0",
+    "cheerio": "^1.2.0",
+    "otplib": "^13.5.0",
     "smartapi-javascript": "^1.0.27",
-    "totp-generator": "^2.0.1"
+    "tough-cookie": "^6.1.0",
+    "undici": "^8.14.1"
   }
 }
