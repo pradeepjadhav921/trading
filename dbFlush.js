@@ -25,13 +25,17 @@ async function flushToDb() {
         logger.info(`_buffer length is ${Object.keys(_buffer).length}`);
         if (Object.keys(_buffer).length === 0) return;
         
+        
         const itemsToSave = Object.entries(_buffer)
             .filter(([key, value]) => value.isDirty)
+            .map(([key, value]) => ({ key, value })); 
+            
             .map(([key, value]) => ({ key, value })); 
             
         logger.info(`Initiating flush to DB...with buffer size: ${Object.keys(_buffer).length} itemsToSave.length ${itemsToSave.length}`);
         if (itemsToSave.length === 0) return;
 
+        // Mark as processed immediately to prevent duplicate requests overlapping
         // Mark as processed immediately to prevent duplicate requests overlapping
         itemsToSave.forEach(item => { _buffer[item.key].isDirty = false; });
         // Construct payload envelope structure
@@ -43,6 +47,7 @@ async function flushToDb() {
         const response = await fetch('https://api2.nextorbitals.in/api/tradingAPI/flush_buffer.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadBody),
             body: JSON.stringify(payloadBody),
         });
 

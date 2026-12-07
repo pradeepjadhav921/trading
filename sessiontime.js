@@ -211,6 +211,46 @@ function getSecondsUntilNext5MinBlock() {
 
 
 
+
+/**
+ * Calculates the exact number of seconds to wait until the next 5-minute interval mark,
+ * specifically targeting the 1st second (:01) of that interval.
+ * @returns {number} Seconds to wait
+ */
+function getSecondsUntilNext5MinBlock() {
+    const now = new Date();
+    
+    // 1. Calculate how many minutes past the current 5-minute block we are
+    const minutesPastBlock = now.getMinutes() % 5;
+    
+    // 2. Create the target time based on the current time
+    const targetTime = new Date(now);
+    
+    // 3. Roll forward to the NEXT 5-minute mark
+    targetTime.setMinutes(now.getMinutes() + (5 - minutesPastBlock));
+    
+    // 4. Force the target to exactly 01 seconds (and 0 milliseconds)
+    targetTime.setSeconds(0);
+    targetTime.setMilliseconds(0);
+
+    // 5. Safety Net: If we just missed it (e.g., it's 14:15:00 right now and we calculated 14:15:01), 
+    // but due to micro-delays we are already ahead, roll it to the *next* 5 minutes.
+    if (now >= targetTime) {
+        targetTime.setMinutes(targetTime.getMinutes() + 5);
+    }
+
+    // 6. Calculate total seconds to sleep
+    const msDifference = targetTime.getTime() - now.getTime();
+    const secondsToWait = Math.ceil(msDifference / 1000);
+
+    logger.info(`[Sync Interval] Current: ${now.toLocaleTimeString()} -> Resuming at target: ${targetTime.toLocaleTimeString()} (Sleeping for ${secondsToWait}s)`);
+    
+    return secondsToWait;
+}
+
+
+
+
 // Alternative version using async/await with error handling
 async function getHolidayCalendarWithRetry(year, maxRetries = 3) {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
@@ -232,6 +272,8 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         getHolidayCalendar,
         getSecondsUntil,
+        getHolidayCalendarWithRetry,
+        getSecondsUntilNext5MinBlock,
         getHolidayCalendarWithRetry,
         getSecondsUntilNext5MinBlock,
     };
