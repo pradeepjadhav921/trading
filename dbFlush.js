@@ -30,8 +30,6 @@ async function flushToDb() {
             .filter(([key, value]) => value.isDirty)
             .map(([key, value]) => ({ key, value })); 
             
-            .map(([key, value]) => ({ key, value })); 
-            
         logger.info(`Initiating flush to DB...with buffer size: ${Object.keys(_buffer).length} itemsToSave.length ${itemsToSave.length}`);
         if (itemsToSave.length === 0) return;
 

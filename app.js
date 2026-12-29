@@ -6,7 +6,7 @@ const logger = require('./logger'); // Import the logger
 const {flushToDb} = require('./dbFlush'); // Import the logger
 const {getSecondsUntilNext5MinBlock, getSecondsUntil, getHolidayCalendar} = require('./sessiontime');
 const {  TOTP,  NobleCryptoPlugin,  ScureBase32Plugin,} = require("otplib");
-const { processMissingClosePrices } = require('./restore_5_15_60_day_data');
+const { processMissingClosePrices,fetchIndexStocks } = require('./restore_5_15_60_day_data');
 const { getAllIndices , getTradingHolidays, getNseAdvance, getNseAdvanceWithRetry } = require('./nsewebmethods');
 
 
@@ -595,6 +595,8 @@ async function runLiveWhile() {
                 // const hasSessions = sessions && Array.isArray(sessions) && sessions.length > 0;
                 logger.info(`Today's Date: ${todayDate.toDateString()}, Is Holiday/Weekend: ${isDateInArray(todayDate, holidays)}, Is Special Day: ${isDateInArray(todayDate, specialDays)}`);
                 if (isDateInArray(todayDate, holidays) && !isDateInArray(todayDate, specialDays)) {
+                    await fetchIndexStocks();
+                    await processMissingClosePrices();
                     const seconds = getSecondsUntil(6, 0);
                     logger.info(`Today (${todayDate.toDateString()}) is a Holiday/Weekend! Sleeping until 6:00 AM tomorrow.`);
                     await sleep(seconds * 1000);
@@ -616,7 +618,8 @@ async function runLiveWhile() {
             // STATE 3: ACTIVE MARKET HOURS (Live Updates)
             // ==========================================
             await startWebsocket();
-
+            await sleep(10000);  // Wait 10 seconds before checking again
+            await processMissingClosePrices();
             // await sleep(150000);  // Wait 1 min before retrying if there is a crash
             logger.info(`Cycle complete.`);
         } catch (error) {
@@ -671,8 +674,9 @@ async function logOut() {
 // 3. INITIALIZER 
 // ==============================================================
 // login();
-runLiveWhile();
+// runLiveWhile();
 // processMissingClosePrices();
+fetchIndexStocks();
 
 
 
